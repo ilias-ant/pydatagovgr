@@ -34,6 +34,7 @@ Repository = "https://github.com/ilias-ant/pydatagovgr"
 [tool.poetry.group.dev.dependencies]
 black = "^24.3.0"
 isort = "^5.13.0"
+pydocstyle = {version = "^6.3.0", extras = ["toml"]}
 pytest = "^7.4.0"
 pytest-cov = "^4.1.0"
 responses = "^0.24.0"
@@ -64,6 +65,9 @@ exclude = '''
 
 [tool.isort]
 profile = "black"
+
+[tool.pydocstyle]
+convention = "google"
 
 [tool.pytest.ini_options]
 filterwarnings = []  # https://docs.pytest.org/en/stable/warnings.html

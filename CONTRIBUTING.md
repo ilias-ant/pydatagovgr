@@ -24,6 +24,9 @@ Please make sure your PRs adopt the following practices:
 - Code is properly styled and formatted and adheres to the design principles - library draws inspiration from the [black](https://github.com/psf/black) style
 - are comprised of clean and meaningful Git commits - see the section below for more details on this
 
+Use Google-style docstrings for the library. After running `poetry install`, check
+them locally with `poetry run pydocstyle pydatagovgr`, the same command CI runs.
+
 ## Commits
 To enable a linear, clean and intuitive Git history, here are some basic suggestions and guidelines to keep in mind before making your first commit:
 
