@@ -1,9 +1,10 @@
 import datetime
+import doctest
 
 import pytest
 import responses
 
-from pydatagovgr import exceptions
+from pydatagovgr import DataGovClient, exceptions
 
 
 @pytest.fixture
@@ -14,6 +15,14 @@ def client():
 
 
 class TestDataGovClient:
+    @responses.activate
+    def test_client_docstring_example(self):
+        # Run the constructor example without following the live query examples.
+        (example,) = doctest.DocTestFinder(recurse=False).find(DataGovClient)
+        result = doctest.DocTestRunner().run(example)
+        assert result.attempted > 0
+        assert result.failed == 0
+
     @staticmethod
     def assert_proper_api_call():
         """Custom assertion method."""

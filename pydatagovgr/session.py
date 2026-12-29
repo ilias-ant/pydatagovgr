@@ -1,12 +1,12 @@
+"""HTTP session and response handling for data.gov.gr."""
+
 import requests
 
 from .exceptions import DataGovResponseError
 
 
 class DataGovSession(requests.Session):
-    """This is a very thin wrapper around the requests Session object which allows
-    us to wrap the response handler in order to handle it in a data.gov.gr way.
-    """
+    """Handle data.gov.gr responses in a requests session."""
 
     @staticmethod
     def _handle_response(response: requests.models.Response):
@@ -16,9 +16,8 @@ class DataGovSession(requests.Session):
             response: The response object.
 
         Returns:
-            The json-encoded content of a response, if any.
+            The original response for CSV downloads or the decoded JSON data.
         """
-
         if not response.ok:
             raise DataGovResponseError(
                 f"data.gov.gr error [{response.status_code}]: {response.text}"

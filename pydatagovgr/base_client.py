@@ -1,3 +1,5 @@
+"""Shared request and session setup for data.gov.gr clients."""
+
 from typing import Optional
 from urllib.parse import urljoin
 
@@ -13,7 +15,7 @@ class BaseClient(object):
     Attributes:
         base_url (str): A string representing the data.gov.gr base URL.
             Default is 'https://data.gov.gr/api/v1/'.
-        timeout (int): The maximum number of seconds the client will will await
+        timeout (int): The maximum number of seconds the client will await
             a response to its request from data.gov.gr. The data.gov.gr server can use
             this to ensure that a timely response is generated - *however* this decision
             lies entirely with the data.gov.gr and the client cannot enforce it somehow.
@@ -30,6 +32,7 @@ class BaseClient(object):
         timeout: int = 60,
         max_retries: int = 3,
     ) -> None:
+        """Initialize the session with the given timeout and retry policy."""
         self.base_url = base_url
         self.max_retries = max_retries
         self.timeout = timeout
@@ -46,7 +49,6 @@ class BaseClient(object):
             The built URL.
                 e.g. 'https://data.gov.gr/api/v1/query/mdg_emvolio'
         """
-
         return urljoin(self.BASE_URL, endpoint)
 
     def _init_session(self) -> DataGovSession:

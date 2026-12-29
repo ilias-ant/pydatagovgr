@@ -1,3 +1,6 @@
+"""Exceptions raised by the data.gov.gr client."""
+
+
 class DataGovError(Exception):
     """Base class for data.gov.gr exceptions."""
 

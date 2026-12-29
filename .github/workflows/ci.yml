@@ -45,6 +45,7 @@ jobs:
       run: |
         poetry run black . --check
         poetry run isort . --check
+        poetry run pydocstyle pydatagovgr
       shell: bash
     - name: Run Tests
       run: |
